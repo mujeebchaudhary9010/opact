@@ -93,10 +93,13 @@ export async function getServerApp() {
       }
       db = await openPostgres(rawUrl);
     } else {
-      const dbPath = resolve(
-        process.cwd(),
-        process.env.OPACT_DB_PATH || join('data', 'opact.sqlite'),
-      );
+      const dbPath =
+        process.env.VERCEL === '1'
+          ? join('/tmp', 'opact.sqlite')
+          : resolve(
+              process.cwd(),
+              process.env.OPACT_DB_PATH || join('data', 'opact.sqlite'),
+            );
       mkdirSync(dirname(dbPath), { recursive: true });
       db = openSqlite(dbPath);
     }
