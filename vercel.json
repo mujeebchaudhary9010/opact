@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "installCommand": "npm install",
-  "buildCommand": "npm run build -w @opact/web",
+  "buildCommand": "echo \"NODE=$(node -v) NPM=$(npm -v) NODE_ENV=$NODE_ENV\"; ls -la node_modules/.bin apps/web/node_modules/.bin 2>&1 || true; npm run build -w @opact/web",
   "outputDirectory": "apps/web/dist",
   "functions": {
     "api/index.ts": {
