@@ -1,0 +1,6 @@
+# Architectural Decisions
+
+- **ADR-001 (Preserve Hono + Dual SQLite/Postgres Driver)**: The existing `@opact/api` and `@opact/shared` layers cleanly implement Hono routes, Zod schemas, dual SQLite (`better-sqlite3`) and Postgres (`postgres`) adapters, and AES-256-GCM secret encryption. Preserved and extended rather than rewritten.
+- **ADR-002 (Tailwind CSS v4 + Design Tokens)**: `@tailwindcss/vite` v4 combined with CSS custom properties in `apps/web/src/styles/tokens.css` provides warm editorial theming (`ivory` and `dusk`) with zero runtime overhead.
+- **ADR-003 (Honest External Integration Boundaries)**: Email sending (`RESEND_API_KEY`), mailbox OAuth (`GOOGLE_CLIENT_ID`/`GOOGLE_CLIENT_SECRET`), external job feeds (`ADZUNA_APP_ID`/`ADZUNA_APP_KEY`), and Supabase Storage (`SUPABASE_URL`/`SUPABASE_SERVICE_ROLE_KEY`) operate through explicit adapter boundaries. Unconfigured services clearly report setup requirements and never fake delivery.
+- **ADR-004 (Custom SVG Visuals over Heavy Chart/Graph Libraries)**: Interactive organizational trees, network node graphs, progress rings, and analytics charts are built with crisp, accessible, zero-dependency React + SVG components matching the editorial palette and respecting `prefers-reduced-motion`.

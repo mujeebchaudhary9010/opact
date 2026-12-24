@@ -1,0 +1,31 @@
+{
+  "name": "opact",
+  "private": true,
+  "version": "0.1.0",
+  "description": "OPACT — a professional operating system for career identity, opportunities, companies, relationships, and decisions.",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c green,blue \"npm run dev -w @opact/api\" \"npm run dev -w @opact/web\"",
+    "build": "npm run build -w @opact/web && npm run build -w @opact/api",
+    "vercel-build": "npm run build -w @opact/web",
+    "typecheck": "npm run typecheck -w @opact/shared && npm run typecheck -w @opact/api && npm run typecheck -w @opact/web",
+    "lint": "biome check .",
+    "test": "npm run test -w @opact/shared && npm run test -w @opact/api && npm run test -w @opact/web",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.19.0",
+    "hono": "^4.9.6",
+    "postgres": "^3.4.7",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.2.0",
+    "@playwright/test": "^1.55.0",
+    "concurrently": "^9.2.0",
+    "typescript": "^5.9.2"
+  }
+}
